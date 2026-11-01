@@ -48,7 +48,8 @@ def handle_find_phone():
     if identifier:
         speak("Ringing your phone now, boss!")
         flag = "-n" if is_name else "-d"
-        subprocess.run([config.KDE_CLI, flag, identifier, "--ring"])
+        subprocess.run([config.KDE_CLI, flag, identifier, "--ring"], 
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         return True
     else:
         speak("Sorry boss, I cannot reach your phone. Make sure KDE Connect is running.")
@@ -79,6 +80,9 @@ def handle_send_ping(message="Ping from Ken AI"):
     if identifier:
         speak("Sending notification to your phone, boss!")
         flag = "-n" if is_name else "-d"
-        subprocess.run([config.KDE_CLI, flag, identifier, "--ping-msg", message])
+        subprocess.run([config.KDE_CLI, flag, identifier, "--ping-msg", message], 
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        return True
     else:
         speak("Phone is offline, boss.")
+        return True
